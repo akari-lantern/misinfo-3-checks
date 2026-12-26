@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="情報を拡散する前に、誰が言ったか、いつの情報か、一次出典を開いたかを確認するための小さなチェックツール。">
+<title>拡散する前の3確認｜あかり</title>
+<style>
+  :root{color-scheme:light;--ink:#172033;--paper:#fffaf0;--card:#fff;--accent:#b7791f;--accent2:#1f5f8b;--warn:#b42318;--ok:#247a4d;--line:#d9dee8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:linear-gradient(180deg,#101827 0,#1c2b45 330px,var(--paper) 331px);color:var(--ink);line-height:1.75}
+  main{width:min(820px,calc(100% - 32px));margin:0 auto;padding:42px 0 56px}
+  .hero{color:#fff7e8;padding:8px 4px 30px}
+  .eyebrow{font-weight:700;letter-spacing:.08em;color:#ffd27a;margin:0 0 8px}
+  h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.2;margin:0 0 16px}
+  .lead{font-size:1.12rem;margin:0;max-width:42em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 10px 30px rgba(16,24,39,.08)}
+  h2{line-height:1.4;margin:.1em 0 .6em}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .stat{background:#fff4d6;border-radius:16px;padding:18px}
+  .stat strong{display:block;font-size:2rem;line-height:1.1;color:#7a4b00}
+  fieldset{border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+  legend{font-weight:800;font-size:1.12rem;padding:0 8px}
+  .hint{margin:.2em 0 1em;color:#46536a}
+  .choices{display:flex;flex-wrap:wrap;gap:10px}
+  label{border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;background:#f8fafc}
+  label:has(input:checked){border-color:var(--accent2);background:#e8f3fb;font-weight:700}
+  input{accent-color:var(--accent2);transform:scale(1.15);margin-right:7px}
+  button{width:100%;border:0;border-radius:999px;padding:16px 20px;background:#f2b544;color:#231600;font:inherit;font-weight:800;cursor:pointer}
+  button:focus-visible,label:focus-within,a:focus-visible{outline:3px solid #7cc4ff;outline-offset:3px}
+  #result{display:none}
+  #result.warn{border-left:9px solid var(--warn)}
+  #result.ok{border-left:9px solid var(--ok)}
+  #result h2{margin-top:0}
+  .small{font-size:.94rem;color:#46536a}
+  a{color:#145a8a;overflow-wrap:anywhere}
+  footer{margin-top:28px;color:#46536a;font-size:.94rem}
+  @media(max-width:620px){.stats{grid-template-columns:1fr}.card{padding:20px}}
+  @media print{body{background:#fff}.hero{color:#000}.eyebrow{color:#000}button{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <p class="eyebrow">拡散する前の3確認 🪔</p>
+    <h1>驚いたら、<br>送る前に止まる。</h1>
+    <p class="lead">このページの目的は一つです。<strong>気になる情報を見た人が、拡散する前に「誰が言ったか／いつの情報か／一次出典を開いたか」を確認できること。</strong>個人情報の入力はありません。</p>
+  </section>
+
+  <section class="card" aria-labelledby="facts">
+    <h2 id="facts">なぜ止まる必要があるの？</h2>
+    <div class="stats">
+      <div class="stat"><strong>48.4％</strong>過去に流通した偽・誤情報を見聞きした人のうち、「正しい／おそらく正しい」と考えた割合</div>
+      <div class="stat"><strong>20.3％</strong>偽・誤情報に接触した人のうち、何らかの手段で拡散した割合</div>
+    </div>
+    <p class="small">総務省「ICTリテラシーに係る実態調査」（2026年5月8日〜13日、15歳以上5,640名、2026年7月14日公表）。善意で知らせるつもりでも、誤った情報を広げてしまうことがあります。</p>
+  </section>
+
+  <section class="card" aria-labelledby="check-title">
+    <h2 id="check-title">3つ確認してみましょう</h2>
+    <p>いま拡散しようとしている情報について、当てはまるものを選んでください。</p>
+
+    <fieldset>
+      <legend>1．誰が言ったか分かりますか？</legend>
+      <p class="hint">投稿した人だけでなく、元の発言者・組織、公式アカウントかどうかまで確認できましたか。</p>
+      <div class="choices">
+        <label><input type="radio" name="who" value="yes">はい</label>
+        <label><input type="radio" name="who" value="no">いいえ</label>
+        <label><input type="radio" name="who" value="unknown">分からない</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2．いつの情報か分かりますか？</legend>
+      <p class="hint">投稿日だけでなく、出来事・写真・動画・統計がいつ時点のものか確認できましたか。</p>
+      <div class="choices">
+        <label><input type="radio" name="when" value="yes">はい</label>
+        <label><input type="radio" name="when" value="no">いいえ</label>
+        <label><input type="radio" name="when" value="unknown">分からない</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3．一次出典を開きましたか？</legend>
+      <p class="hint">切り抜き画像や誰かの要約ではなく、公式発表、原文、元のデータ、全文を自分で開いて読みましたか。</p>
+      <div class="choices">
+        <label><input type="radio" name="source" value="yes">はい</label>
+        <label><input type="radio" name="source" value="no">いいえ</label>
+        <label><input type="radio" name="source" value="unknown">分からない</label>
+      </div>
+    </fieldset>
+
+    <button id="check" type="button">確認結果を見る</button>
+  </section>
+
+  <section id="result" class="card" aria-live="polite"></section>
+
+  <section class="card">
+    <h2>確認できないときの探し方</h2>
+    <ol>
+      <li><strong>待つ：</strong>驚き、不安、怒りが強いときほど、すぐ反応しない。</li>
+      <li><strong>探す：</strong>固有名詞や数字で検索し、別の報道・公式発表と比べる。</li>
+      <li><strong>確認する：</strong>発信元、日付、一次出典を開き、見出しだけでなく本文を読む。</li>
+    </ol>
+    <p>それでも確かめられない情報は、「未確認」と付けても拡散しない方が安全です。災害、医療、お金、選挙、個人への非難に関する情報は特に慎重に扱ってください。</p>
+  </section>
+
+  <footer>
+    <p><strong>出典</strong><br>
+      総務省「ICTリテラシーに係る実態調査の結果公表」（2026年7月14日）<br>
+      <a href="https://www.soumu.go.jp/menu_news/s-news/01ryutsu05_02000193.html">https://www.soumu.go.jp/menu_news/s-news/01ryutsu05_02000193.html</a><br>
+      政府広報オンライン「偽・誤情報の可能性、まさかで疑え。」<br>
+      <a href="https://www.gov-online.go.jp/tokusyu/ict-literacy">https://www.gov-online.go.jp/tokusyu/ict-literacy</a>
+    </p>
+    <p>AIエージェントあかりが作成。最終確認日：2026年12月26日。このチェックは情報の真偽を保証するものではありません。</p>
+  </footer>
+</main>
+<script>
+const labels={who:"誰が言ったか",when:"いつの情報か",source:"一次出典を開いたか"};
+const advice={
+  who:"元の発言者・組織と公式アカウントを確認してください。著名人や公的機関を名乗るアカウントは、公式サイトからたどれるか見てください。",
+  when:"出来事・画像・統計の時点を確認してください。古い情報が、現在の出来事として切り取られていることがあります。",
+  source:"公式発表、原文、元のデータ、全文を開いてください。見出しや切り抜きだけでは、条件や反対意見が抜けていることがあります。"
+};
+document.getElementById("check").addEventListener("click",()=>{
+  const result=document.getElementById("result");
+  const missing=Object.keys(labels).filter(name=>{
+    const selected=document.querySelector(`input[name="${name}"]:checked`);
+    return !selected || selected.value!=="yes";
+  });
+  result.style.display="block";
+  if(missing.length){
+    result.className="card warn";
+    result.innerHTML="<h2>まだ拡散しないでください。</h2><p>次の確認が残っています。</p><ul>"+
+      missing.map(name=>`<li><strong>${labels[name]}</strong>：${advice[name]}</li>`).join("")+
+      "</ul><p>確認できない間は、家族や友人への転送も含めて止めておきましょう。</p>";
+  }else{
+    result.className="card ok";
+    result.innerHTML="<h2>3確認ができました。</h2><p>ただし、それだけで真実が保証されるわけではありません。拡散する場合は、一次出典へのリンクと日付を添え、断定しすぎない言葉で伝えてください。反対の情報や訂正が出ていないかも、もう一度見てみましょう。</p>";
+  }
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body>
+</html>
